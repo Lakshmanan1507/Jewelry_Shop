@@ -1,0 +1,753 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+/* ===== COLOR SCHEME ===== */
+:root {
+  --primary-color: #667eea;
+  --secondary-color: #764ba2;
+  --accent-color: #fefc94;
+  --dark-text: #2c2c2c;
+  --light-text: #555;
+  --header-bg: #333;
+  --card-bg: #fff;
+  --section-bg: transparent;
+  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-bg: linear-gradient(135deg, #f9f7f4 0%, #ede8e0 100%);
+  --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 8px 25px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.15);
+  --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  color: var(--light-text);
+  position: relative;
+}
+
+/* ===== VIDEO BACKGROUND ===== */
+video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.75;
+}
+
+@supports not (object-fit: cover) {
+  video {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.header {
+  background-color: #333;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.header .logo {
+  color: #fefc94;
+  font-style: italic;
+  padding: 10px 10px;
+  font-size: 28px;
+  font-weight: 700;
+  font-family: "Poppins", sans-serif;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  position: absolute;
+  left: 15px;
+}
+.header .nav_menu ul {
+  display: flex;
+  padding: 20px 20px;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+}
+.header .nav_menu ul li {
+  list-style: none;
+}
+.header .nav_menu ul li a {
+  color: #fff;
+  text-decoration: none;
+  padding: 5px 15px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+.header .nav_menu ul li a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #fefc94;
+  transition: width 0.3s ease;
+}
+.header .nav_menu ul li a:hover {
+  color: #fefc94;
+}
+.header .nav_menu ul li a:hover::after {
+  width: 100%;
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(102, 126, 234, 0.3) 0%,
+    rgba(118, 75, 162, 0.3) 100%
+  );
+  z-index: -1;
+}
+
+.hero h1 {
+  font-size: 48px;
+  font-style: lora, serif;
+  color: #fff;
+  margin-bottom: 20px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  animation: slideDown 0.6s ease;
+  position: relative;
+  z-index: 2;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.hero p {
+  font-size: 18px;
+  color: #ffffff;
+  max-width: 600px;
+  animation: slideUp 0.6s ease;
+  position: relative;
+  z-index: 2;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+}
+.hero button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 25px;
+  background-color: var(--accent-color);
+  color: var(--header-bg);
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  animation: slideUp 0.8s ease;
+  position: relative;
+  z-index: 2;
+  font-family: "Poppins", sans-serif;
+}
+
+.hero button:hover {
+  background-color: #fff;
+  color: var(--primary-color);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+.collection {
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #f9f7f4 0%, #ede8e0 100%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.collection h2 {
+  text-align: center;
+  font-size: 32px;
+  color: #333;
+  margin-bottom: 40px;
+  font-family: "Lora", serif;
+  font-weight: 700;
+  width: 100%;
+}
+.collection > p {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 30px;
+}
+.collection .card {
+  flex: 0 1 calc(33.333% - 20px);
+  min-width: 250px;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: cardSlideIn 0.6s ease-out;
+}
+.collection .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.card:hover img {
+  transform: scale(1.05);
+}
+.card h3 {
+  font-size: 22px;
+  color: #2c2c2c;
+  margin: 20px 20px 12px 20px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+.card:hover h3 {
+  color: #667eea;
+}
+.card p {
+  font-size: 15px;
+  color: #555;
+  margin: 0 20px 15px 20px;
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+.card:hover p {
+  opacity: 1;
+}
+
+.collection .card button {
+  padding: 12px 24px;
+  background-color: #667eea;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  margin: 0 20px 20px 20px;
+}
+
+.collection .card button:hover {
+  background-color: #764ba2;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+.EaringPircing {
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #f9f7f4 0%, #ede8e0 100%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.EaringPircing h2 {
+  text-align: center;
+  font-size: 32px;
+  color: #333;
+  margin-bottom: 40px;
+  font-family: "Lora", serif;
+  font-weight: 700;
+  width: 100%;
+}
+
+.EaringPircing > p {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.EaringPircing .card {
+  flex: 0 1 calc(33.333% - 20px);
+  min-width: 250px;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: cardSlideIn 0.6s ease-out;
+}
+
+.EaringPircing .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.EaringPircing .card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.EaringPircing .card:hover img {
+  transform: scale(1.05);
+}
+
+.EaringPircing .card h3 {
+  font-size: 22px;
+  color: #2c2c2c;
+  margin: 20px 20px 12px 20px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.EaringPircing .card:hover h3 {
+  color: #667eea;
+}
+
+.EaringPircing .card p {
+  font-size: 15px;
+  color: #555;
+  margin: 0 20px 15px 20px;
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+.EaringPircing .card:hover p {
+  opacity: 1;
+}
+
+.EaringPircing .card button {
+  padding: 12px 24px;
+  background-color: #667eea;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  margin: 0 20px 20px 20px;
+}
+
+.EaringPircing .card button:hover {
+  background-color: #764ba2;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+.Ring {
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #f9f7f4 0%, #ede8e0 100%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.Ring h2 {
+  text-align: center;
+  font-size: 32px;
+  color: #333;
+  margin-bottom: 40px;
+  font-family: "Lora", serif;
+  font-weight: 700;
+  width: 100%;
+}
+.Ring > p {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 16px;
+  color: #666;
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+}
+.Ring .card {
+  flex: 0 1 calc(33.333% - 20px);
+  min-width: 250px;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: cardSlideIn 0.6s ease-out;
+}
+.Ring .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+.Ring .card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.Ring .card:hover img {
+  transform: scale(1.05);
+}
+.Ring .card h3 {
+  font-size: 22px;
+  color: #2c2c2c;
+  margin: 20px 20px 12px 20px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+.Ring .card:hover h3 {
+  color: #667eea;
+}
+.Ring .card p {
+  font-size: 15px;
+  color: #555;
+  margin: 0 20px 15px 20px;
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+.Ring .card:hover p {
+  opacity: 1;
+}
+.Ring .card button {
+  padding: 12px 24px;
+  background-color: #667eea;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  margin: 0 20px 20px 20px;
+}
+.Ring .card button:hover {
+  background-color: #764ba2;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+.subscribe {
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  text-align: center;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.subscribe h2 {
+  font-size: 32px;
+  color: #fff;
+  margin-bottom: 20px;
+  font-family: "Lora", serif;
+  font-weight: 700;
+}
+.subscribe p {
+  font-size: 18px;
+  color: #f0f0f0;
+  margin-bottom: 30px;
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+}
+.subscribe input[type="email"] {
+  padding: 12px 20px;
+  width: 300px;
+  max-width: 100%;
+  border: 2px solid #fff;
+  border-radius: 40px;
+  margin-right: 10px;
+  font-size: 16px;
+  font-family: "Poppins", sans-serif;
+  transition: all 0.3s ease;
+  background-color: rgba(255, 255, 255, 0.95);
+}
+.subscribe input[type="email"]:focus {
+  border-color: #fefc94;
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.subscribe button {
+  padding: 12px 30px;
+  background-color: #fefc94;
+  color: #333;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+}
+.subscribe button:hover {
+  background-color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+footer {
+  background: #f7f7f7;
+  padding: 40px 20px;
+  font-family: "Poppins", sans-serif;
+  border-top: 1px solid rgba(102, 126, 234, 0.1);
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== UNIFIED SECTION STYLING ===== */
+.collection,
+.EaringPircing,
+.Ring {
+  position: relative;
+}
+
+.collection h2,
+.EaringPircing h2,
+.Ring h2 {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 10px;
+  padding-bottom: 15px;
+}
+
+.collection h2::after,
+.EaringPircing h2::after,
+.Ring h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--gradient-primary);
+  border-radius: 2px;
+}
+
+.collection > p,
+.EaringPircing > p,
+.Ring > p {
+  font-size: 16px;
+  color: var(--light-text);
+  margin-bottom: 30px !important;
+}
+
+/* ===== UNIFIED CARD STYLING ===== */
+.card {
+  transition: var(--transition);
+}
+
+.card img {
+  transition: transform 0.5s ease;
+}
+
+.card h3 {
+  transition: color 0.3s ease;
+}
+
+.card p {
+  transition:
+    opacity 0.3s ease,
+    color 0.3s ease;
+}
+
+.card button {
+  transition: var(--transition);
+}
+
+/* ===== UNIFIED FOOTER STYLING ===== */
+footer {
+  margin-top: 50px;
+}
+
+footer h3 {
+  color: var(--dark-text);
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+footer a,
+footer p {
+  color: var(--light-text);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+footer a:hover {
+  color: var(--primary-color);
+}
+
+.about-top ul li {
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.about-top ul li:hover {
+  color: var(--primary-color);
+  transform: translateX(5px);
+}
+
+/* Top area arranged in 4 columns */
+.about-top {
+  display: flex;
+  justify-content: space-around;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* Remove list bullets and spacing */
+.about-top ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Styling for each column title and items */
+.about-top li {
+  margin: 6px 0;
+  cursor: pointer;
+}
+
+.details h2 {
+  margin-bottom: 10px;
+}
+
+/* Divider line style */
+footer hr {
+  margin: 30px 0;
+  border: none;
+  height: 1px;
+  background: #ccc;
+}
+
+/* Bottom copyright section */
+.about-bottom {
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .about-top {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .collection .card {
+    flex: 0 1 calc(50% - 15px);
+  }
+  .EaringPircing .card {
+    flex: 0 1 calc(50% - 15px);
+  }
+  .Ring .card {
+    flex: 0 1 calc(50% - 15px);
+  }
+}
+
+@media (max-width: 640px) {
+  video {
+    object-fit: cover;
+  }
+
+  .collection .card {
+    flex: 0 1 100%;
+  }
+  .EaringPircing .card {
+    flex: 0 1 100%;
+  }
+  .Ring .card {
+    flex: 0 1 100%;
+  }
+  .subscribe input[type="email"] {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+  .subscribe button {
+    width: 100%;
+  }
+}
